@@ -9,14 +9,14 @@ import 'package:kamy_app/data/app_state.dart';
 import 'package:kamy_app/screens/vocabulary_screen.dart';
 
 void main() {
-  testWidgets('Kosakata menampilkan form, progres, protect, dan pustaka', (
-    tester,
-  ) async {
+  testWidgets('Kosakata menampilkan daftar bahasa dan progres', (tester) async {
     final controller = _controller();
     await controller.refresh();
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: VocabularyScreen(controller: controller))),
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
     );
     await tester.pumpAndSettle();
 
