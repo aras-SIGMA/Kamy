@@ -5,7 +5,7 @@ enum AppThemePreference { light, dark }
 
 enum AccentPreference { lime, mint, pink, lavender }
 
-enum LocalePreference { system, indonesian, english }
+enum LocalePreference { indonesian, english }
 
 class UserPreferences {
   const UserPreferences({
@@ -23,7 +23,7 @@ class UserPreferences {
     theme: AppThemePreference.light,
     accent: AccentPreference.lime,
     textScale: 1.0,
-    locale: LocalePreference.system,
+    locale: LocalePreference.indonesian,
   );
 
   static const availableTextScales = [0.9, 1.0, 1.15];
@@ -76,8 +76,9 @@ class PreferencesController extends ChangeNotifier {
     final name = store.getString(_keyName)?.trim();
 
     _preferences = UserPreferences(
-      displayName:
-          name == null || name.isEmpty ? UserPreferences.defaults.displayName : name,
+      displayName: name == null || name.isEmpty
+          ? UserPreferences.defaults.displayName
+          : name,
       avatar: store.getString(_keyAvatar) ?? UserPreferences.defaults.avatar,
       theme: _enumFrom(
         store.getString(_keyTheme),
@@ -93,7 +94,7 @@ class PreferencesController extends ChangeNotifier {
       locale: _enumFrom(
         store.getString(_keyLocale),
         LocalePreference.values,
-        LocalePreference.system,
+        LocalePreference.indonesian,
       ),
     );
     _loaded = true;
@@ -126,7 +127,9 @@ class PreferencesController extends ChangeNotifier {
   }
 
   Future<void> setTextScale(double value) {
-    final scale = UserPreferences.availableTextScales.contains(value) ? value : 1.0;
+    final scale = UserPreferences.availableTextScales.contains(value)
+        ? value
+        : 1.0;
     return _persist(_preferences.copyWith(textScale: scale));
   }
 

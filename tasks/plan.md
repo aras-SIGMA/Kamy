@@ -1,4 +1,4 @@
-# Implementation Plan: kamy dev — Flutter + Laravel
+# Implementation Plan: Kamy — Flutter + Laravel
 
 ## Overview
 

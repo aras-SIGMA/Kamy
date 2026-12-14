@@ -1,4 +1,4 @@
-# Todo: kamy dev (Flutter + Laravel)
+# Todo: Kamy (Flutter + Laravel)
 
 Sumber: `SPEC.md`, `design.md`. Rincian: `tasks/plan.md`.
 

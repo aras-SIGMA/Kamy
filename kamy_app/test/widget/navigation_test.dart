@@ -28,15 +28,22 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final NavigationBar nav = tester.widget<NavigationBar>(
-      find.byType(NavigationBar),
-    );
-
+    for (final name in [
+      'nav-home',
+      'nav-vocabulary',
+      'nav-rangkai',
+      'nav-profile',
+    ]) {
+      expect(find.byKey(Key(name)), findsOneWidget);
+    }
+    expect(find.byKey(const Key('nav-add')), findsNothing);
     expect(
-      nav.destinations.map((d) => (d as NavigationDestination).label),
-      ['Beranda', 'Kosakata', 'Rangkai', 'Profil'],
+      find.descendant(
+        of: find.byKey(const Key('frosted-nav')),
+        matching: find.byType(BackdropFilter),
+      ),
+      findsOneWidget,
     );
-    expect(nav.selectedIndex, 0);
     expect(find.byKey(const Key('screen-beranda')), findsOneWidget);
   });
 
@@ -51,7 +58,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Profil'));
+    await tester.tap(find.byKey(const Key('nav-profile')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('screen-profil')), findsOneWidget);
@@ -69,7 +76,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Kosakata'));
+    await tester.tap(find.byKey(const Key('nav-vocabulary')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('screen-kosakata')), findsOneWidget);
@@ -87,7 +94,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Rangkai'));
+    await tester.tap(find.byKey(const Key('nav-rangkai')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('screen-rangkai')), findsOneWidget);

@@ -144,19 +144,20 @@ class _RangkaiScreenState extends State<RangkaiScreen> {
                 child: Text(
                   _error ?? widget.controller.error!,
                   key: const Key('rangkai-error'),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.danger,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colors.danger),
                 ),
               ),
-            Text('Pilih kata', style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              'Pilih kata',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
             const SizedBox(height: AppSpace.md),
             if (words.isEmpty)
               Text(
                 'Belum ada kata untuk dirangkai.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.textMuted,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colors.textMuted),
               )
             else
               Column(
@@ -179,9 +180,8 @@ class _RangkaiScreenState extends State<RangkaiScreen> {
                       title: Text('${word.word} · ${word.language}'),
                       subtitle: Text(
                         word.meaning,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: colors.textMuted,
-                        ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: colors.textMuted),
                       ),
                     ),
                 ],
@@ -221,9 +221,8 @@ class _RangkaiScreenState extends State<RangkaiScreen> {
             if (quiz == null)
               Text(
                 'Simpan cerita untuk membuka tes.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.textMuted,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colors.textMuted),
               )
             else
               _QuizCard(
@@ -260,7 +259,7 @@ class _QuizCard extends StatelessWidget {
       key: const Key('quiz-section'),
       padding: const EdgeInsets.all(AppSpace.xl),
       decoration: BoxDecoration(
-        color: colors.pastelMint,
+        color: colors.cardTeal,
         borderRadius: BorderRadius.circular(AppRadius.card),
       ),
       child: Column(
@@ -268,17 +267,15 @@ class _QuizCard extends StatelessWidget {
         children: [
           Text(
             'Tes',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              color: colors.textMutedOnPastel,
-            ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: colors.textMutedOnPastel),
           ),
           const SizedBox(height: AppSpace.sm),
           Text(
             prompt,
             key: const Key('quiz-prompt'),
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: colors.textOnPastel,
-            ),
+            style: Theme.of(context).textTheme.headlineSmall
+                ?.copyWith(color: colors.textOnPastel),
           ),
           const SizedBox(height: AppSpace.md),
           TextField(

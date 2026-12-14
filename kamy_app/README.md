@@ -1,6 +1,6 @@
-# kamy_app
+# Kamy
 
-UI Flutter untuk **kamy dev**. Aturan bisnis berada di Laravel (`../kamy-api`).
+UI Flutter untuk **Kamy**. Aturan bisnis berada di Laravel (`../kamy-api`).
 
 ## Menjalankan
 
@@ -33,3 +33,8 @@ flutter test
 ```
 
 Alur utama: tambah 5 kata di tab **Kosakata**, lalu pilih kata dan simpan cerita di tab **Rangkai**, lalu jawab tes yang muncul dari cerita hari itu. Preferensi tersimpan lokal perangkat.
+
+## Aset dan atribusi
+
+- Animated icons by [Lordicon.com](https://lordicon.com/) (Free license). Cantumkan atribusi ini juga pada deskripsi Google Play saat aplikasi dirilis.
+- Font **Manrope** dan **Space Grotesk** berasal dari Google Fonts dengan lisensi SIL Open Font License. Salinan lisensi ada di `fonts/OFL.txt` dan `fonts/SpaceGrotesk-OFL.txt`.

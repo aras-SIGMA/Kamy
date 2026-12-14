@@ -9,14 +9,14 @@ import 'package:kamy_app/data/app_state.dart';
 import 'package:kamy_app/screens/vocabulary_screen.dart';
 
 void main() {
-  testWidgets('Kosakata menampilkan form, progres, protect, dan pustaka', (
-    tester,
-  ) async {
+  testWidgets('Kosakata menampilkan daftar bahasa dan progres', (tester) async {
     final controller = _controller();
     await controller.refresh();
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: VocabularyScreen(controller: controller))),
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
     );
     await tester.pumpAndSettle();
 
@@ -24,71 +24,138 @@ void main() {
     expect(find.byKey(const Key('vocabulary-progress')), findsOneWidget);
     expect(find.textContaining('3 dari 5 kata hari ini'), findsOneWidget);
     expect(find.textContaining('Sisa protect 2 dari 5'), findsOneWidget);
-    expect(find.byKey(const Key('field-language')), findsOneWidget);
-    expect(find.byKey(const Key('field-word')), findsOneWidget);
-    expect(find.byKey(const Key('field-meaning')), findsOneWidget);
-    expect(find.byKey(const Key('field-example')), findsOneWidget);
-    expect(find.byKey(const Key('save-word')), findsOneWidget);
-    await tester.drag(
-      find.byKey(const Key('screen-kosakata')),
-      const Offset(0, -500),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('word-item-1')), findsOneWidget);
-    expect(find.textContaining('serendipity'), findsWidgets);
+    expect(find.byKey(const Key('language-card-Inggris')), findsOneWidget);
+    expect(find.byKey(const Key('language-card-日本語')), findsOneWidget);
+    expect(find.byKey(const Key('word-card-1')), findsNothing);
+    expect(find.byKey(const Key('add-language')), findsOneWidget);
   });
 
-  testWidgets('Kosakata menyimpan satu kata lengkap', (tester) async {
-    Map<String, dynamic>? sentBody;
-    final controller = _controller(onPut: (body) => sentBody = body);
+  testWidgets('Ketuk bahasa menampilkan kartu dan modal detail', (
+    tester,
+  ) async {
+    final controller = _controller();
+    await controller.refresh();
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: VocabularyScreen(controller: controller))),
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
     );
     await tester.pumpAndSettle();
 
-    await tester.enterText(find.byKey(const Key('field-language')), '日本語');
-    await tester.enterText(find.byKey(const Key('field-word')), '偶然');
-    await tester.enterText(
-      find.byKey(const Key('field-meaning')),
-      'kebetulan',
+    await _tapKey(tester, const Key('language-card-Inggris'));
+
+    expect(find.byKey(const Key('language-page-Inggris')), findsOneWidget);
+    expect(find.byKey(const Key('word-card-1')), findsOneWidget);
+    expect(find.textContaining('serendipity'), findsOneWidget);
+
+    await _tapKey(tester, const Key('word-card-1'));
+
+    expect(find.byKey(const Key('word-detail-dialog')), findsOneWidget);
+    expect(_textOf(tester, const Key('detail-meaning')), 'arti 1');
+    expect(_textOf(tester, const Key('detail-example')), 'Contoh 1.');
+
+    await _tapKey(tester, const Key('close-detail'));
+    expect(find.byKey(const Key('word-detail-dialog')), findsNothing);
+  });
+
+  testWidgets('Popup tambah kata memakai bahasa yang dipilih', (tester) async {
+    Map<String, dynamic>? sentBody;
+    final controller = _controller(onPut: (body) => sentBody = body);
+    await controller.refresh();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
     );
+    await tester.pumpAndSettle();
+
+    await _tapKey(tester, const Key('language-card-Inggris'));
+    await _tapKey(tester, const Key('add-word'));
+
+    expect(find.byKey(const Key('add-word-dialog')), findsOneWidget);
+    expect(_fieldText(tester, const Key('field-language')), 'Inggris');
+
+    await tester.enterText(find.byKey(const Key('field-word')), 'newbie');
+    await tester.enterText(find.byKey(const Key('field-meaning')), 'pemula');
     await tester.enterText(
       find.byKey(const Key('field-example')),
-      '偶然に会った。',
+      'I am a newbie.',
     );
-    await tester.tap(find.byKey(const Key('save-word')));
-    await tester.pumpAndSettle();
+    await _tapKey(tester, const Key('save-word'));
 
     expect(sentBody, {
       'word': {
-        'language': '日本語',
-        'word': '偶然',
-        'meaning': 'kebetulan',
-        'example': '偶然に会った。',
+        'language': 'Inggris',
+        'word': 'newbie',
+        'meaning': 'pemula',
+        'example': 'I am a newbie.',
       },
     });
+    expect(find.byKey(const Key('add-word-dialog')), findsNothing);
+    expect(find.text('Kata tersimpan.'), findsOneWidget);
+  });
+
+  testWidgets('Bahasa baru bisa ditambahkan dari daftar', (tester) async {
+    Map<String, dynamic>? sentBody;
+    final controller = _controller(onPut: (body) => sentBody = body);
+    await controller.refresh();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await _tapKey(tester, const Key('add-language'));
+
+    expect(_fieldText(tester, const Key('field-language')), isEmpty);
+
+    await tester.enterText(find.byKey(const Key('field-language')), 'Spanish');
+    await tester.enterText(find.byKey(const Key('field-word')), 'hola');
+    await tester.enterText(find.byKey(const Key('field-meaning')), 'halo');
+    await tester.enterText(
+      find.byKey(const Key('field-example')),
+      'Hola, amigo.',
+    );
+    await _tapKey(tester, const Key('save-word'));
+
+    expect(sentBody, {
+      'word': {
+        'language': 'Spanish',
+        'word': 'hola',
+        'meaning': 'halo',
+        'example': 'Hola, amigo.',
+      },
+    });
+    expect(find.byKey(const Key('add-word-dialog')), findsNothing);
     expect(find.text('Kata tersimpan.'), findsOneWidget);
   });
 
   testWidgets('Kosakata menolak kolom yang belum lengkap', (tester) async {
     var called = false;
     final controller = _controller(onPut: (_) => called = true);
+    await controller.refresh();
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: VocabularyScreen(controller: controller))),
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
     );
     await tester.pumpAndSettle();
 
+    await _tapKey(tester, const Key('add-language'));
     await tester.enterText(find.byKey(const Key('field-word')), '偶然');
-    await tester.tap(find.byKey(const Key('save-word')));
-    await tester.pumpAndSettle();
+    await _tapKey(tester, const Key('save-word'));
 
     expect(called, isFalse);
+    expect(find.byKey(const Key('word-error')), findsOneWidget);
     expect(find.text('Lengkapi semua kolom.'), findsOneWidget);
   });
 
-  testWidgets('Kosakata menghapus pesan sukses lama saat penyimpanan gagal', (
+  testWidgets('Pesan sukses lama hilang saat penyimpanan gagal', (
     tester,
   ) async {
     var puts = 0;
@@ -113,44 +180,88 @@ void main() {
         }),
       ),
     );
+    await controller.refresh();
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: VocabularyScreen(controller: controller))),
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
     );
     await tester.pumpAndSettle();
 
-    Future<void> fillAndSave() async {
-      await tester.enterText(find.byKey(const Key('field-language')), 'Inggris');
-      await tester.enterText(find.byKey(const Key('field-word')), 'alpha');
-      await tester.enterText(find.byKey(const Key('field-meaning')), 'awal');
-      await tester.enterText(find.byKey(const Key('field-example')), 'Alpha.');
-      await tester.tap(find.byKey(const Key('save-word')));
-      await tester.pumpAndSettle();
+    Future<void> fillAndSave(String word) async {
+      await _tapKey(tester, const Key('add-language'));
+      await tester.enterText(
+        find.byKey(const Key('field-language')),
+        'Inggris',
+      );
+      await tester.enterText(find.byKey(const Key('field-word')), word);
+      await tester.enterText(find.byKey(const Key('field-meaning')), 'arti');
+      await tester.enterText(find.byKey(const Key('field-example')), 'Contoh.');
+      await _tapKey(tester, const Key('save-word'));
     }
 
-    await fillAndSave();
+    await fillAndSave('alpha');
     expect(find.text('Kata tersimpan.'), findsOneWidget);
 
-    await fillAndSave();
+    await _tapKey(tester, const Key('back-to-languages'));
+
+    await fillAndSave('beta');
     expect(find.text('Kata tersimpan.'), findsNothing);
+    expect(find.byKey(const Key('word-error')), findsOneWidget);
     expect(find.textContaining('Gagal menyimpan.'), findsOneWidget);
   });
 
   testWidgets('Kosakata menampilkan keadaan kosong', (tester) async {
     final controller = _controller(empty: true);
+    await controller.refresh();
 
     await tester.pumpWidget(
-      MaterialApp(home: Scaffold(body: VocabularyScreen(controller: controller))),
-    );
-    await tester.pumpAndSettle();
-    await tester.drag(
-      find.byKey(const Key('screen-kosakata')),
-      const Offset(0, -500),
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
     );
     await tester.pumpAndSettle();
 
     expect(find.text('Belum ada kosakata.'), findsOneWidget);
     expect(find.textContaining('0 dari 5 kata hari ini'), findsOneWidget);
+    expect(find.byKey(const Key('add-language')), findsOneWidget);
+  });
+
+  testWidgets('Teks kosakata memakai font Manrope', (tester) async {
+    final controller = _controller();
+    await controller.refresh();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: VocabularyScreen(controller: controller)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      _fontFamilyOf(
+        tester,
+        find.text('Pilih bahasa untuk melihat kosakatanya.'),
+      ),
+      'Manrope',
+    );
+
+    await _tapKey(tester, const Key('language-card-Inggris'));
+
+    expect(_fontFamilyOf(tester, find.text('serendipity')), 'Manrope');
+    expect(_fontFamilyOf(tester, find.text('arti 1')), 'Manrope');
+
+    await _tapKey(tester, const Key('word-card-1'));
+
+    expect(
+      _fontFamilyOf(tester, find.byKey(const Key('detail-meaning'))),
+      'Manrope',
+    );
+    expect(
+      _fontFamilyOf(tester, find.byKey(const Key('detail-example'))),
+      'Manrope',
+    );
   });
 }
 
@@ -202,10 +313,38 @@ Map<String, dynamic> _stateJson() {
           'meaning': 'arti $index',
           'example': 'Contoh $index.',
         },
+      {
+        'id': 4,
+        'added_on': '2026-12-12',
+        'language': '日本語',
+        'word': '偶然',
+        'meaning': 'kebetulan',
+        'example': '偶然に会った。',
+      },
     ],
     'day': null,
     'quiz': null,
     'debts': [],
     'archive': [],
   };
+}
+
+Future<void> _tapKey(WidgetTester tester, Key key) async {
+  final finder = find.byKey(key);
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
+String _fieldText(WidgetTester tester, Key key) {
+  return tester.widget<TextField>(find.byKey(key)).controller?.text ?? '';
+}
+
+String? _textOf(WidgetTester tester, Key key) {
+  return tester.widget<Text>(find.byKey(key)).data;
+}
+
+String? _fontFamilyOf(WidgetTester tester, Finder finder) {
+  return tester.widget<Text>(finder).style?.fontFamily;
 }

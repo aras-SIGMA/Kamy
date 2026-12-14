@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/app_state.dart';
 import '../theme/app_theme.dart';
+import '../widgets/frosted_card.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key, required this.controller});
@@ -48,9 +49,8 @@ class HomeScreen extends StatelessWidget {
                 padding: const EdgeInsets.only(top: AppSpace.xl),
                 child: Text(
                   'Menyiapkan data...',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.textMuted,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colors.textMuted),
                 ),
               ),
           ],
@@ -80,9 +80,8 @@ class _ErrorBanner extends StatelessWidget {
       ),
       child: Text(
         message,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: colors.danger,
-        ),
+        style: Theme.of(context).textTheme.bodyMedium
+            ?.copyWith(color: colors.danger),
       ),
     );
   }
@@ -107,15 +106,11 @@ class _Header extends StatelessWidget {
             children: [
               Text(
                 'Halo, hari ini',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.textMuted,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colors.textMuted),
               ),
               const SizedBox(height: AppSpace.xs),
-              Text(
-                date,
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+              Text(date, style: Theme.of(context).textTheme.headlineSmall),
             ],
           ),
         ),
@@ -154,28 +149,24 @@ class _ProgressCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = context.appColors;
 
-    return Container(
+    return FrostedCard(
       key: const Key('home-progress'),
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpace.xl),
-      decoration: BoxDecoration(
-        color: colors.pastelLime,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             'Progres hari ini',
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.textMutedOnPastel,
+              color: colors.textMuted,
             ),
           ),
           const SizedBox(height: AppSpace.sm),
           Text(
             '$wordCount dari 5 kata',
             style: theme.textTheme.headlineSmall?.copyWith(
-              color: colors.textOnPastel,
+              color: colors.textPrimary,
             ),
           ),
           const SizedBox(height: AppSpace.xs),
@@ -184,7 +175,7 @@ class _ProgressCard extends StatelessWidget {
             '${state?.protect.limit ?? 5}',
             key: const Key('home-protect'),
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: colors.textMutedOnPastel,
+              color: colors.textMuted,
             ),
           ),
           const SizedBox(height: AppSpace.md),
@@ -204,7 +195,7 @@ class _ProgressCard extends StatelessWidget {
               maxLines: 3,
               overflow: TextOverflow.ellipsis,
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: colors.textOnPastel,
+                color: colors.textPrimary,
               ),
             ),
           ] else if (state != null && wordCount == 0)
@@ -214,7 +205,7 @@ class _ProgressCard extends StatelessWidget {
               child: Text(
                 'Belum ada kata tercatat hari ini.',
                 style: theme.textTheme.bodyMedium?.copyWith(
-                  color: colors.textMutedOnPastel,
+                  color: colors.textMuted,
                 ),
               ),
             ),
@@ -238,10 +229,7 @@ class _DebtsSection extends StatelessWidget {
       emptyText: 'Tidak ada utang.',
       rows: [
         for (final debt in debts)
-          _ListRow(
-            word: debt.word,
-            caption: 'Gagal ${debt.failedOn}',
-          ),
+          _ListRow(word: debt.word, caption: 'Gagal ${debt.failedOn}'),
       ],
     );
   }
@@ -261,10 +249,7 @@ class _ArchiveSection extends StatelessWidget {
       emptyText: 'Belum ada arsip.',
       rows: [
         for (final item in items)
-          _ListRow(
-            word: item.word,
-            caption: 'Diarsipkan ${item.archivedOn}',
-          ),
+          _ListRow(word: item.word, caption: 'Diarsipkan ${item.archivedOn}'),
       ],
     );
   }
@@ -293,25 +278,22 @@ class _ListSection extends StatelessWidget {
       child: ExpansionTile(
         title: Text(
           '$title ($count)',
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w600,
-          ),
+          style: Theme.of(context).textTheme.bodyMedium
+              ?.copyWith(fontWeight: FontWeight.w600),
         ),
         tilePadding: const EdgeInsets.symmetric(horizontal: AppSpace.md),
-        children:
-            rows.isEmpty
-                ? [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpace.md),
-                    child: Text(
-                      emptyText,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colors.textMuted,
-                      ),
-                    ),
+        children: rows.isEmpty
+            ? [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpace.md),
+                  child: Text(
+                    emptyText,
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: colors.textMuted),
                   ),
-                ]
-                : rows,
+                ),
+              ]
+            : rows,
       ),
     );
   }
@@ -332,10 +314,8 @@ class _ListRow extends StatelessWidget {
       title: Text(word),
       subtitle: Text(
         caption,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: colors.textMuted,
-          fontSize: AppText.caption,
-        ),
+        style: Theme.of(context).textTheme.bodyMedium
+            ?.copyWith(color: colors.textMuted, fontSize: AppText.caption),
       ),
     );
   }
