@@ -5,7 +5,7 @@ enum AppThemePreference { light, dark }
 
 enum AccentPreference { lime, mint, pink, lavender }
 
-enum LocalePreference { system, indonesian, english }
+enum LocalePreference { indonesian, english }
 
 class UserPreferences {
   const UserPreferences({
