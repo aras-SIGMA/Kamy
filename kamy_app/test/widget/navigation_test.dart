@@ -58,7 +58,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Profil'));
+    await tester.tap(find.byKey(const Key('nav-profile')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('screen-profil')), findsOneWidget);
@@ -76,7 +76,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Kosakata'));
+    await tester.tap(find.byKey(const Key('nav-vocabulary')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('screen-kosakata')), findsOneWidget);
@@ -94,7 +94,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    await tester.tap(find.widgetWithText(NavigationDestination, 'Rangkai'));
+    await tester.tap(find.byKey(const Key('nav-rangkai')));
     await tester.pumpAndSettle();
 
     expect(find.byKey(const Key('screen-rangkai')), findsOneWidget);
