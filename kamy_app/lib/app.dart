@@ -8,13 +8,11 @@ import 'screens/profile_screen.dart';
 import 'screens/rangkai_screen.dart';
 import 'screens/vocabulary_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/animated_icon.dart';
+import 'widgets/frosted_card.dart';
 
 class KamyApp extends StatefulWidget {
-  const KamyApp({
-    super.key,
-    this.stateController,
-    this.preferencesController,
-  });
+  const KamyApp({super.key, this.stateController, this.preferencesController});
 
   final AppStateController? stateController;
   final PreferencesController? preferencesController;
