@@ -134,6 +134,7 @@ Judul memakai huruf besar di awal kalimat, bukan ALL CAPS. Satu elemen bold per 
 - **Active Nav Item**: lingkaran `44px` ber-background `color-primary`; item nonaktif ikon `color-text-muted`.
 
 ### Profile / Preferences Shell
+- **Aplikasi 2026-12-14 (menggantikan pola lama yang bertentangan):** header terpusat `Profil` dengan dua tombol sirkular `40px` fungsional (edit nama, pengaturan tema); baris identitas avatar + nama + caption; satu kartu ringkasan frosted `profile-summary` dengan badge status; grup `INFORMASI PROFIL`, `PENGATURAN`, `DATA`; setiap preferensi adalah baris melingkar `56px` dengan ikon leading, label + nilai, chevron trailing. Tidak ada `Divider` di dalam grup — jarak antar baris `AppSpace.sm`. Blur hanya pada kartu ringkasan dan nav, bukan setiap baris.
 - **Header**: avatar bundar `72px` (warna solid atau inisial), nama `H3`, caption di bawahnya; padding atas mengikuti safe area.
 - **Preference Group**: judul grup `Caption` uppercase dengan letter-spacing `0.04em`, jarak antar grup `24px`.
 - **Preference Row**: tinggi `56px`, background `color-surface-raised`, radius `12px`, label `Body Regular` di kiri, kontrol di kanan (toggle `44×28px`, select Chevron `20px`, atau slider).
