@@ -16,7 +16,7 @@ void main() {
     expect(controller.preferences.theme, AppThemePreference.light);
     expect(controller.preferences.accent, AccentPreference.lime);
     expect(controller.preferences.textScale, 1.0);
-    expect(controller.preferences.locale, LocalePreference.system);
+    expect(controller.preferences.locale, LocalePreference.indonesian);
   });
 
   test('perubahan preferensi bertahan setelah controller dibuat ulang', () async {
@@ -63,6 +63,14 @@ void main() {
     expect(controller.preferences.theme, AppThemePreference.light);
     expect(controller.preferences.accent, AccentPreference.lime);
     expect(controller.preferences.textScale, 1.0);
-    expect(controller.preferences.locale, LocalePreference.system);
+    expect(controller.preferences.locale, LocalePreference.indonesian);
+  });
+
+  test('nilai locale lama "system" jatuh ke Indonesia', () async {
+    SharedPreferences.setMockInitialValues({'locale': 'system'});
+    final controller = PreferencesController();
+    await controller.load();
+
+    expect(controller.preferences.locale, LocalePreference.indonesian);
   });
 }
