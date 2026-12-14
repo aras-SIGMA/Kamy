@@ -144,19 +144,20 @@ class _RangkaiScreenState extends State<RangkaiScreen> {
                 child: Text(
                   _error ?? widget.controller.error!,
                   key: const Key('rangkai-error'),
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.danger,
-                  ),
+                  style: Theme.of(context).textTheme.bodyMedium
+                      ?.copyWith(color: colors.danger),
                 ),
               ),
-            Text('Pilih kata', style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              'Pilih kata',
+              style: Theme.of(context).textTheme.headlineSmall,
+            ),
             const SizedBox(height: AppSpace.md),
             if (words.isEmpty)
               Text(
                 'Belum ada kata untuk dirangkai.',
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: colors.textMuted,
-                ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: colors.textMuted),
               )
             else
               Column(
