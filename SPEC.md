@@ -1,4 +1,4 @@
-# Spec: kamy dev — Buku Harian 5 Kata
+# Spec: Kamy — Buku Harian 5 Kata
 
 > [!info] Perubahan stack 2026-12-13
 > UI awalnya direncanakan PWA React. **Diganti Flutter**; web ditunda. Backend Laravel PHP dengan penyimpanan lokal. `tasks/plan.md` dan `tasks/todo.md` belum direplan — akan diperbarui setelah desain disetujui.
