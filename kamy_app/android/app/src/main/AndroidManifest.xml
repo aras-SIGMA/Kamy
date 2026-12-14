@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="kamy_app"
+        android:label="Kamy"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
