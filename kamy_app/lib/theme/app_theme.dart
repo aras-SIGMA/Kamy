@@ -45,45 +45,58 @@ class AppPalette extends ThemeExtension<AppPalette> {
     textMutedOnPastel: AppColors.textMutedOnPastel,
     border: AppColors.border,
     danger: AppColors.danger,
-    pastelPink: AppColors.pastelPink,
-    pastelLime: AppColors.pastelLime,
-    pastelMint: AppColors.pastelMint,
-    pastelLavender: AppColors.pastelLavender,
+    cardBlue: AppColors.cardBlue,
+    cardOrange: AppColors.cardOrange,
+    cardPurple: AppColors.cardPurple,
+    cardTeal: AppColors.cardTeal,
+    cardYellow: AppColors.cardYellow,
+    frostOverlay: AppColors.frostOverlay,
+    frostBlur: 18,
   );
 
   static const dark = AppPalette(
-    bgBase: Color(0xFF111111),
-    surfaceRaised: Color(0xFF262626),
-    surfaceSubtle: Color(0xFF1B1B1B),
-    surfaceInverse: AppColors.surfaceInverse,
+    bgBase: Color(0xFF0F1428),
+    surfaceRaised: Color(0xFF1A2140),
+    surfaceSubtle: Color(0xFF151B33),
+    surfaceInverse: Color(0xFFFFFFFF),
     primary: AppColors.primary,
     primaryPressed: AppColors.primaryPressed,
-    primaryDisabled: Color(0xFF3A3A3A),
+    primaryDisabled: Color(0xFF3A4470),
     textPrimary: Color(0xFFFFFFFF),
     textOnPrimary: AppColors.textOnPrimary,
-    textMuted: Color(0xFF9A9A9A),
+    textMuted: Color(0xFFA9B2D0),
     textOnPastel: AppColors.textOnPastel,
     textMutedOnPastel: AppColors.textMutedOnPastel,
-    border: Color(0xFF333333),
+    border: Color(0xFF2A3358),
     danger: Color(0xFFF87171),
-    pastelPink: AppColors.pastelPink,
-    pastelLime: AppColors.pastelLime,
-    pastelMint: AppColors.pastelMint,
-    pastelLavender: AppColors.pastelLavender,
+    cardBlue: AppColors.cardBlue,
+    cardOrange: AppColors.cardOrange,
+    cardPurple: AppColors.cardPurple,
+    cardTeal: AppColors.cardTeal,
+    cardYellow: AppColors.cardYellow,
+    frostOverlay: AppColors.frostOverlayDark,
+    frostBlur: 18,
   );
 
   static const _accents = {
-    AccentPreference.lime: Color(0xFFD7F56C),
-    AccentPreference.mint: Color(0xFFBFF0DE),
-    AccentPreference.pink: Color(0xFFF6CFE2),
-    AccentPreference.lavender: Color(0xFFDED8FA),
+    AccentPreference.lime: AppColors.accentBlue,
+    AccentPreference.mint: AppColors.accentOrange,
+    AccentPreference.pink: AppColors.accentPurple,
+    AccentPreference.lavender: AppColors.accentTeal,
   };
 
   static const _pressedAccents = {
-    AccentPreference.lime: Color(0xFFC4E85A),
-    AccentPreference.mint: Color(0xFFA8DDC9),
-    AccentPreference.pink: Color(0xFFE8B7CE),
-    AccentPreference.lavender: Color(0xFFCBC3EE),
+    AccentPreference.lime: AppColors.accentBluePressed,
+    AccentPreference.mint: AppColors.accentOrangePressed,
+    AccentPreference.pink: AppColors.accentPurplePressed,
+    AccentPreference.lavender: AppColors.accentTealPressed,
+  };
+
+  static const _onAccents = {
+    AccentPreference.lime: AppColors.textOnPrimary,
+    AccentPreference.mint: AppColors.onLightAccent,
+    AccentPreference.pink: AppColors.onLightAccent,
+    AccentPreference.lavender: AppColors.onLightAccent,
   };
 
   final Color bgBase;
@@ -100,15 +113,19 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color textMutedOnPastel;
   final Color border;
   final Color danger;
-  final Color pastelPink;
-  final Color pastelLime;
-  final Color pastelMint;
-  final Color pastelLavender;
+  final Color cardBlue;
+  final Color cardOrange;
+  final Color cardPurple;
+  final Color cardTeal;
+  final Color cardYellow;
+  final Color frostOverlay;
+  final double frostBlur;
 
   static AppPalette withAccent(AppPalette base, AccentPreference accent) {
     return base.copyWith(
       primary: _accents[accent] ?? AppColors.primary,
       primaryPressed: _pressedAccents[accent] ?? AppColors.primaryPressed,
+      textOnPrimary: _onAccents[accent] ?? AppColors.textOnPrimary,
     );
   }
 
@@ -128,10 +145,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? textMutedOnPastel,
     Color? border,
     Color? danger,
-    Color? pastelPink,
-    Color? pastelLime,
-    Color? pastelMint,
-    Color? pastelLavender,
+    Color? cardBlue,
+    Color? cardOrange,
+    Color? cardPurple,
+    Color? cardTeal,
+    Color? cardYellow,
+    Color? frostOverlay,
+    double? frostBlur,
   }) {
     return AppPalette(
       bgBase: bgBase ?? this.bgBase,
@@ -148,10 +168,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
       textMutedOnPastel: textMutedOnPastel ?? this.textMutedOnPastel,
       border: border ?? this.border,
       danger: danger ?? this.danger,
-      pastelPink: pastelPink ?? this.pastelPink,
-      pastelLime: pastelLime ?? this.pastelLime,
-      pastelMint: pastelMint ?? this.pastelMint,
-      pastelLavender: pastelLavender ?? this.pastelLavender,
+      cardBlue: cardBlue ?? this.cardBlue,
+      cardOrange: cardOrange ?? this.cardOrange,
+      cardPurple: cardPurple ?? this.cardPurple,
+      cardTeal: cardTeal ?? this.cardTeal,
+      cardYellow: cardYellow ?? this.cardYellow,
+      frostOverlay: frostOverlay ?? this.frostOverlay,
+      frostBlur: frostBlur ?? this.frostBlur,
     );
   }
 
@@ -180,10 +203,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
       )!,
       border: Color.lerp(border, other.border, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
-      pastelPink: Color.lerp(pastelPink, other.pastelPink, t)!,
-      pastelLime: Color.lerp(pastelLime, other.pastelLime, t)!,
-      pastelMint: Color.lerp(pastelMint, other.pastelMint, t)!,
-      pastelLavender: Color.lerp(pastelLavender, other.pastelLavender, t)!,
+      cardBlue: Color.lerp(cardBlue, other.cardBlue, t)!,
+      cardOrange: Color.lerp(cardOrange, other.cardOrange, t)!,
+      cardPurple: Color.lerp(cardPurple, other.cardPurple, t)!,
+      cardTeal: Color.lerp(cardTeal, other.cardTeal, t)!,
+      cardYellow: Color.lerp(cardYellow, other.cardYellow, t)!,
+      frostOverlay: Color.lerp(frostOverlay, other.frostOverlay, t)!,
+      frostBlur: frostBlur + (other.frostBlur - frostBlur) * t,
     );
   }
 }
@@ -204,27 +230,27 @@ ThemeData buildAppTheme({
   ColorScheme colorScheme() {
     return isDark
         ? ColorScheme.dark(
-          primary: palette.primary,
-          onPrimary: palette.textOnPrimary,
-          secondary: palette.primary,
-          onSecondary: palette.textOnPrimary,
-          surface: palette.surfaceRaised,
-          onSurface: palette.textPrimary,
-          surfaceContainerHighest: palette.surfaceSubtle,
-          outline: palette.border,
-          error: palette.danger,
-        )
+            primary: palette.primary,
+            onPrimary: palette.textOnPrimary,
+            secondary: palette.primary,
+            onSecondary: palette.textOnPrimary,
+            surface: palette.surfaceRaised,
+            onSurface: palette.textPrimary,
+            surfaceContainerHighest: palette.surfaceSubtle,
+            outline: palette.border,
+            error: palette.danger,
+          )
         : ColorScheme.light(
-          primary: palette.primary,
-          onPrimary: palette.textOnPrimary,
-          secondary: palette.primary,
-          onSecondary: palette.textOnPrimary,
-          surface: palette.surfaceRaised,
-          onSurface: palette.textPrimary,
-          surfaceContainerHighest: palette.surfaceSubtle,
-          outline: palette.border,
-          error: palette.danger,
-        );
+            primary: palette.primary,
+            onPrimary: palette.textOnPrimary,
+            secondary: palette.primary,
+            onSecondary: palette.textOnPrimary,
+            surface: palette.surfaceRaised,
+            onSurface: palette.textPrimary,
+            surfaceContainerHighest: palette.surfaceSubtle,
+            outline: palette.border,
+            error: palette.danger,
+          );
   }
 
   return ThemeData(
@@ -233,7 +259,17 @@ ThemeData buildAppTheme({
     scaffoldBackgroundColor: palette.bgBase,
     extensions: [palette],
     textTheme: TextTheme(
+      titleLarge: TextStyle(
+        fontFamily: AppText.fontHeadline,
+        fontVariations: const [FontVariation('wght', 700)],
+        fontSize: AppText.heading,
+        fontWeight: FontWeight.w700,
+        height: 1.25,
+        color: palette.textPrimary,
+      ),
       headlineSmall: TextStyle(
+        fontFamily: AppText.fontHeadline,
+        fontVariations: const [FontVariation('wght', 700)],
         fontSize: AppText.heading,
         fontWeight: FontWeight.w700,
         height: 1.25,
@@ -253,13 +289,11 @@ ThemeData buildAppTheme({
   );
 }
 
-Locale? appLocale(LocalePreference preference) {
+Locale appLocale(LocalePreference preference) {
   switch (preference) {
     case LocalePreference.indonesian:
       return const Locale('id');
     case LocalePreference.english:
       return const Locale('en');
-    case LocalePreference.system:
-      return null;
   }
 }
