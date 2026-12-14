@@ -1,4 +1,4 @@
-# kamy dev
+# Kamy
 
 Buku harian kosakata pribadi. Laravel menjadi sumber aturan; Flutter menampilkan alur yang sama.
 
