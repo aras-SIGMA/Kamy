@@ -28,15 +28,22 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    final NavigationBar nav = tester.widget<NavigationBar>(
-      find.byType(NavigationBar),
-    );
-
+    for (final name in [
+      'nav-home',
+      'nav-vocabulary',
+      'nav-rangkai',
+      'nav-profile',
+    ]) {
+      expect(find.byKey(Key(name)), findsOneWidget);
+    }
+    expect(find.byKey(const Key('nav-add')), findsNothing);
     expect(
-      nav.destinations.map((d) => (d as NavigationDestination).label),
-      ['Beranda', 'Kosakata', 'Rangkai', 'Profil'],
+      find.descendant(
+        of: find.byKey(const Key('frosted-nav')),
+        matching: find.byType(BackdropFilter),
+      ),
+      findsOneWidget,
     );
-    expect(nav.selectedIndex, 0);
     expect(find.byKey(const Key('screen-beranda')), findsOneWidget);
   });
 
