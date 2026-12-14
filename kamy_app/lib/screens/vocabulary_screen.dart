@@ -13,26 +13,8 @@ class VocabularyScreen extends StatefulWidget {
 }
 
 class _VocabularyScreenState extends State<VocabularyScreen> {
-  final TextEditingController _language = TextEditingController();
-  final TextEditingController _word = TextEditingController();
-  final TextEditingController _meaning = TextEditingController();
-  final TextEditingController _example = TextEditingController();
-
-  String? _error;
+  String? _selectedLanguage;
   String? _success;
-
-  @override
-  void dispose() {
-    for (final controller in [
-      _language,
-      _word,
-      _meaning,
-      _example,
-    ]) {
-      controller.dispose();
-    }
-    super.dispose();
-  }
 
   String get _date {
     final state = widget.controller.state;
