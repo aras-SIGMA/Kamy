@@ -3,6 +3,8 @@
 > Sumber: visual reference berupa tiga mockup mobile. Dokumen ini hanya mengekstrak **gaya, token, dan anatomi komponen generik** — tidak menyerap fungsi, teks, atau alur aplikasi dari gambar.
 >
 > **Perubahan 2026-12-13:** tema default adalah **terang** (keputusan pengguna), dengan tema gelap sebagai opsi. Token di bawah memakai tema terang; varian gelap tercantum di bagian 2.
+>
+> **Perubahan 2026-12-14 (menggantikan bagian yang bertentangan):** arah visual bergeser ke **frosted glass**: latar `#F7F9FD`, aksi `#2A63F5`, kartu biru/oranye/ungu/toa; gelap `#0F1428`/`#1A2140`/`#151B33`. Judul aplikasi & headline memakai **Space Grotesk**, teks isi Kosakata memakai **Manrope**. Bottom bar melayang dengan **permukaan kaca**: overlay `color-frost-overlay` ≈ 70% + `ImageFilter.blur` sigma `18`; tinggi `80px`, radius `AppRadius.large`. Shell memuat **4 tab** (Beranda, Kosakata, Rangkai, Profil) dan tidak punya tombol tambahan di tengah. Blur dipakai hanya pada permukaan persisten/kartu utama, bukan setiap item daftar. Implementasi: `lib/widgets/frosted_card.dart`, token `AppColors.frostOverlay`/`frostOverlayDark`, `AppPalette.frostOverlay`/`frostBlur`. Log performa: `kamy_app/PERF.md`.
 
 ## 1. Overview and Aesthetic Direction
 
