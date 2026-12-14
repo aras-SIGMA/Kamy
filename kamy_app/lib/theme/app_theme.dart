@@ -21,10 +21,13 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.textMutedOnPastel,
     required this.border,
     required this.danger,
-    required this.pastelPink,
-    required this.pastelLime,
-    required this.pastelMint,
-    required this.pastelLavender,
+    required this.cardBlue,
+    required this.cardOrange,
+    required this.cardPurple,
+    required this.cardTeal,
+    required this.cardYellow,
+    required this.frostOverlay,
+    required this.frostBlur,
   });
 
   static const light = AppPalette(
