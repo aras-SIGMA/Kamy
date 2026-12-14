@@ -48,14 +48,16 @@ abstract final class AppSpace {
 }
 
 abstract final class AppRadius {
-  static const double small = 8;
-  static const double medium = 12;
-  static const double card = 16;
-  static const double large = 24;
+  static const double small = 10;
+  static const double medium = 14;
+  static const double card = 20;
+  static const double large = 28;
   static const double pill = 9999;
 }
 
 abstract final class AppText {
+  static const fontHeadline = 'Space Grotesk';
+  static const fontBody = 'Manrope';
   static const double display = 28;
   static const double heading = 22;
   static const double subheading = 18;
