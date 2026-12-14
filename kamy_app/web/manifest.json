@@ -1,6 +1,6 @@
 {
-    "name": "kamy_app",
-    "short_name": "kamy_app",
+    "name": "Kamy",
+    "short_name": "Kamy",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
