@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/preferences.dart';
 import '../theme/app_theme.dart';
+import '../widgets/frosted_card.dart';
 import '../widgets/settings_tile.dart';
 
 class ProfileScreen extends StatefulWidget {
